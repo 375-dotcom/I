@@ -1,0 +1,123 @@
+import java.util.Scanner;
+
+public class NominaTechSolutions {
+
+    public static void main(String[] args) {
+
+        Scanner entrada = new Scanner(System.in);
+
+        // Cantidad fija de empleados
+        int cantidadEmpleados;
+
+        System.out.print("Ingrese la cantidad de empleados: ");
+        cantidadEmpleados = entrada.nextInt();
+        entrada.nextLine();
+
+        // Vectores paralelos
+        String[] nombresEmpl = new String[cantidadEmpleados];
+        int[] deptosEmpl = new int[cantidadEmpleados];
+        double[] salariosBase = new double[cantidadEmpleados];
+
+        // Variables acumuladoras
+        double totalBackend = 0;
+        double totalFrontend = 0;
+        double totalAdministrativo = 0;
+
+        double bonoBackend = 0;
+        double bonoFrontend = 0;
+        double bonoAdministrativo = 0;
+
+        // ===============================
+        // CAPTURA DE DATOS
+        // ===============================
+        for (int i = 0; i < cantidadEmpleados; i++) {
+
+            System.out.println("\nEmpleado #" + (i + 1));
+
+            System.out.print("Ingrese el nombre: ");
+            nombresEmpl[i] = entrada.nextLine();
+
+            System.out.println("Departamento:");
+            System.out.println("1 = Backend");
+            System.out.println("2 = Frontend");
+            System.out.println("3 = Administrativo");
+            System.out.print("Seleccione: ");
+            deptosEmpl[i] = entrada.nextInt();
+
+            System.out.print("Ingrese salario base: ");
+            salariosBase[i] = entrada.nextDouble();
+            entrada.nextLine();
+        }
+
+        // ===============================
+        // PROCESAMIENTO DE DATOS
+        // ===============================
+        for (int i = 0; i < cantidadEmpleados; i++) {
+
+            double salarioFinal = salariosBase[i];
+            double bono = 0;
+
+            // Backend
+            if (deptosEmpl[i] == 1) {
+
+                if (salariosBase[i] > 3500000) {
+                    bono = 450000;
+                }
+
+                totalBackend += salarioFinal;
+                bonoBackend += bono;
+            }
+
+            // Frontend
+            else if (deptosEmpl[i] == 2) {
+
+                if (salariosBase[i] > 2500000) {
+                    bono = salariosBase[i] * 0.10;
+                }
+
+                totalFrontend += salarioFinal;
+                bonoFrontend += bono;
+            }
+
+            // Administrativo
+            else if (deptosEmpl[i] == 3) {
+
+                if (salariosBase[i] > 4000000) {
+                    bono = salariosBase[i] * 0.05;
+                }
+
+                totalAdministrativo += salarioFinal;
+                bonoAdministrativo += bono;
+            }
+        }
+
+        // Total general
+        double totalGeneral = totalBackend + bonoBackend
+                            + totalFrontend + bonoFrontend
+                            + totalAdministrativo + bonoAdministrativo;
+
+        // ===============================
+        // REPORTE FINAL
+        // ===============================
+        System.out.println("\n==================================================");
+        System.out.println("     INFORME DE SALARIOS POR DEPARTAMENTO");
+        System.out.println("==================================================");
+
+        System.out.println("Total Nómina Backend: $" + totalBackend
+                + " Bonificación: $" + bonoBackend);
+
+        System.out.println("Total Nómina Frontend: $" + totalFrontend
+                + " Bonificación: $" + bonoFrontend);
+
+        System.out.println("Total Nómina Administrativa: $" + totalAdministrativo
+                + " Bonificación: $" + bonoAdministrativo);
+
+        System.out.println("--------------------------------------------------");
+
+        System.out.println("TOTAL GENERAL A PAGAR: $" + totalGeneral);
+
+        System.out.println("==================================================");
+
+        entrada.close();
+    }
+}
